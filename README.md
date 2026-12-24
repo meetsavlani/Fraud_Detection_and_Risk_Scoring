@@ -13,7 +13,6 @@ calibrated probability with decision thresholds, a FastAPI service, and automate
 | **Tests** | 43 passing (API, validation, batch, restart, preprocessing / leakage) |
 
 **Supporting documents**
-* [`DECISION_LOG.md`](DECISION_LOG.md): every key decision and the reason for it.
 * [`reports/evaluation_report.md`](reports/evaluation_report.md): full metrics, confusion matrices, threshold justification, failure analysis.
 * [`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb): exploratory data analysis with visualisations and findings.
 
@@ -56,7 +55,8 @@ transformations, and no statistic is ever learned from validation or test data.
 │   ├── data.py                 loading, cleaning, time-based split
 │   ├── preprocessing.py        FeatureEngineer + ColumnTransformer pipeline
 │   ├── train.py                tuning, model selection, calibration, thresholds, saving
-│   └── evaluate.py             one-time test evaluation, report and figures
+│   ├── evaluate.py             one-time test evaluation, report and figures
+│   └── make_processed_data.py  saves cleaned + model-ready splits to data/processed/
 ├── notebooks/01_eda.ipynb      EDA (executed, with outputs)
 ├── models/
 │   ├── fraud_model.joblib      selected model + preprocessing + metadata (93 KB)
@@ -70,8 +70,10 @@ transformations, and no statistic is ever learned from validation or test data.
 │   ├── test_api.py             endpoints, validation, batch, 503, restart
 │   └── test_preprocessing.py   cleaning, leakage guards, split, feature engineering
 ├── scripts/demo.py             live demo against a running API
-├── data/README.md              dataset download instructions (CSV not committed)
-├── DECISION_LOG.md
+├── data/
+│   ├── README.md               dataset download instructions (data files not committed)
+│   ├── bank_fraud.csv          raw Kaggle CSV (you download it)
+│   └── processed/              generated: {train,validation,test}_clean.csv + _model_input.parquet
 └── requirements.txt
 ```
 
@@ -101,6 +103,7 @@ The trained model is already committed, so **the API and the API tests work with
 | EDA notebook | `jupyter nbconvert --to notebook --execute --inplace notebooks/01_eda.ipynb` (run from `notebooks/`, or open it in Jupyter) | ~1 min | yes |
 | Train + tune + save | `python -m src.train` | ~4 min | yes |
 | Evaluate on test 2024 | `python -m src.evaluate` | ~2 min | yes |
+| Save preprocessed data | `python -m src.make_processed_data` → `data/processed/` | ~1 min | yes |
 | Run tests | `pytest -q` | ~20 s | no (preprocessing and API tests use the committed model) |
 | Start API | `uvicorn app:app --host 0.0.0.0 --port 8000` | | no |
 | Live demo | `python scripts/demo.py` (with the API running) | | optional |

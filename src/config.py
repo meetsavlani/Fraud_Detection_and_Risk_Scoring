@@ -18,7 +18,7 @@ RANDOM_STATE = 42
 TARGET = "is_fraud"
 
 # ---------------------------------------------------------------------------
-# Columns removed before modelling (see DECISION_LOG.md for the reasoning)
+# Columns removed before modelling (reasoning in README section 5)
 # ---------------------------------------------------------------------------
 # fraud_type is only filled in AFTER a transaction is confirmed as fraud
 # ("None" <=> is_fraud == 0). It is a perfect proxy for the target -> leakage.
