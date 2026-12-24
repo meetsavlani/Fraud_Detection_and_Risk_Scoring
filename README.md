@@ -56,7 +56,7 @@ transformations, and no statistic is ever learned from validation or test data.
 │   ├── preprocessing.py        FeatureEngineer + ColumnTransformer pipeline
 │   ├── train.py                tuning, model selection, calibration, thresholds, saving
 │   ├── evaluate.py             one-time test evaluation, report and figures
-│   └── make_processed_data.py  saves cleaned + model-ready splits to data/processed/
+│   └── make_processed_data.py  writes the final processed dataset to data/processed_data.csv
 ├── notebooks/01_eda.ipynb      EDA (executed, with outputs)
 ├── models/
 │   ├── fraud_model.joblib      selected model + preprocessing + metadata (93 KB)
@@ -73,7 +73,7 @@ transformations, and no statistic is ever learned from validation or test data.
 ├── data/
 │   ├── README.md               dataset download instructions (data files not committed)
 │   ├── bank_fraud.csv          raw Kaggle CSV (you download it)
-│   └── processed/              generated: {train,validation,test}_clean.csv + _model_input.parquet
+│   └── processed_data.csv      generated: cleaned + engineered data with a train/validation/test column
 └── requirements.txt
 ```
 
@@ -103,7 +103,7 @@ The trained model is already committed, so **the API and the API tests work with
 | EDA notebook | `jupyter nbconvert --to notebook --execute --inplace notebooks/01_eda.ipynb` (run from `notebooks/`, or open it in Jupyter) | ~1 min | yes |
 | Train + tune + save | `python -m src.train` | ~4 min | yes |
 | Evaluate on test 2024 | `python -m src.evaluate` | ~2 min | yes |
-| Save preprocessed data | `python -m src.make_processed_data` → `data/processed/` | ~1 min | yes |
+| Save processed data | `python -m src.make_processed_data` → `data/processed_data.csv` | ~1 min | yes |
 | Run tests | `pytest -q` | ~20 s | no (preprocessing and API tests use the committed model) |
 | Start API | `uvicorn app:app --host 0.0.0.0 --port 8000` | | no |
 | Live demo | `python scripts/demo.py` (with the API running) | | optional |
