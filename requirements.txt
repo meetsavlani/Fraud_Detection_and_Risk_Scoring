@@ -1,0 +1,17 @@
+# Tested with Python 3.12. Versions pinned to what the saved model was trained with:
+# a joblib model must be loaded with the same scikit-learn version that created it.
+pandas==3.0.3
+numpy==2.2.6
+scikit-learn==1.9.0
+joblib==1.5.3
+matplotlib==3.10.1
+seaborn==0.13.2
+fastapi==0.168.4
+uvicorn==0.58.0
+pydantic==2.13.4
+httpx==0.28.1
+pytest==9.2.0
+# notebook execution
+nbformat==5.10.4
+nbconvert==7.17.1
+ipykernel
