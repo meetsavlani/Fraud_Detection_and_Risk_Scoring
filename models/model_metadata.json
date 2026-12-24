@@ -1,0 +1,147 @@
+{
+  "model_family": "hist_gradient_boosting",
+  "hyperparameters": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 15
+  },
+  "selection_metric": "validation average precision (PR-AUC)",
+  "validation_pr_auc": 0.1271,
+  "validation_roc_auc": 0.72367,
+  "calibration": "sigmoid (Platt) fitted on validation year 2023",
+  "thresholds": {
+    "review_threshold": 0.0896,
+    "high_risk_threshold": 0.1483,
+    "policy": {
+      "review_threshold": "highest threshold with validation recall >= 50%",
+      "high_risk_threshold": "lowest threshold with validation precision >= 3x the fraud rate (>= 0.167)"
+    },
+    "validation_f1_optimum_for_reference": {
+      "threshold": 0.11,
+      "f1": 0.2008,
+      "precision": 0.1451,
+      "recall": 0.3257
+    },
+    "validation_at_review_threshold": {
+      "precision": 0.1225,
+      "recall": 0.5001,
+      "alert_rate": 0.2276
+    },
+    "validation_at_high_threshold": {
+      "precision": 0.1673,
+      "recall": 0.1529,
+      "alert_rate": 0.051
+    }
+  },
+  "risk_bands": {
+    "LOW": "p < 0.0896 -> APPROVE",
+    "MEDIUM": "0.0896 <= p < 0.1483 -> REVIEW",
+    "HIGH": "p >= 0.1483 -> REVIEW (priority)"
+  },
+  "features": [
+    "transaction_amount",
+    "account_balance",
+    "hour_of_day",
+    "customer_age",
+    "credit_score",
+    "account_age_years",
+    "num_prev_transactions",
+    "transaction_freq_monthly",
+    "distance_from_home_km",
+    "time_since_last_txn_hrs",
+    "failed_attempts",
+    "is_weekend",
+    "is_international",
+    "pin_changed_recently",
+    "merchant_category",
+    "payment_method",
+    "device_type"
+  ],
+  "categories": {
+    "merchant_category": [
+      "ATM Withdrawal",
+      "Clothing",
+      "Crypto Exchange",
+      "Education",
+      "Electronics",
+      "Entertainment",
+      "Fuel",
+      "Gaming",
+      "Grocery",
+      "Healthcare",
+      "Jewelry",
+      "Online Shopping",
+      "Restaurant",
+      "Travel",
+      "Utilities"
+    ],
+    "payment_method": [
+      "Bank Transfer",
+      "Cheque",
+      "Credit Card",
+      "Crypto",
+      "Debit Card",
+      "Mobile Payment"
+    ],
+    "device_type": [
+      "ATM",
+      "Desktop",
+      "Mobile",
+      "POS Terminal",
+      "Tablet"
+    ]
+  },
+  "valid_ranges": {
+    "transaction_amount": [
+      0.01,
+      null
+    ],
+    "account_balance": [
+      0,
+      null
+    ],
+    "hour_of_day": [
+      0,
+      23
+    ],
+    "customer_age": [
+      18,
+      120
+    ],
+    "credit_score": [
+      300,
+      850
+    ],
+    "account_age_years": [
+      0,
+      null
+    ],
+    "num_prev_transactions": [
+      0,
+      null
+    ],
+    "transaction_freq_monthly": [
+      0,
+      null
+    ],
+    "distance_from_home_km": [
+      0,
+      null
+    ],
+    "time_since_last_txn_hrs": [
+      0,
+      null
+    ],
+    "failed_attempts": [
+      0,
+      null
+    ]
+  },
+  "data_splits": {
+    "train": "2020-01-01..2022-12-31 (601002 rows)",
+    "validation": "2023-01-01..2023-12-31 (199673 rows)",
+    "test": "2024-01-01..2024-12-30 (199325 rows)"
+  },
+  "train_fraud_rate": 0.05519,
+  "trained_at": "2026-12-24T15:53:14",
+  "sklearn_version": "1.9.0"
+}

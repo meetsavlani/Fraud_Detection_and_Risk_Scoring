@@ -1,0 +1,222 @@
+{
+  "tuning": {
+    "logistic_regression": [
+      {
+        "params": {
+          "C": 0.01
+        },
+        "val_pr_auc": 0.12492,
+        "val_roc_auc": 0.71968,
+        "fit_seconds": 10.5
+      },
+      {
+        "params": {
+          "C": 0.1
+        },
+        "val_pr_auc": 0.12491,
+        "val_roc_auc": 0.71966,
+        "fit_seconds": 10.2
+      },
+      {
+        "params": {
+          "C": 1.0
+        },
+        "val_pr_auc": 0.12491,
+        "val_roc_auc": 0.71966,
+        "fit_seconds": 11.8
+      },
+      {
+        "params": {
+          "C": 10.0
+        },
+        "val_pr_auc": 0.12491,
+        "val_roc_auc": 0.71966,
+        "fit_seconds": 12.4
+      }
+    ],
+    "random_forest": [
+      {
+        "params": {
+          "max_depth": 12,
+          "min_samples_leaf": 50
+        },
+        "val_pr_auc": 0.12414,
+        "val_roc_auc": 0.72181,
+        "fit_seconds": 36.9
+      },
+      {
+        "params": {
+          "max_depth": 12,
+          "min_samples_leaf": 200
+        },
+        "val_pr_auc": 0.12525,
+        "val_roc_auc": 0.72237,
+        "fit_seconds": 32.0
+      },
+      {
+        "params": {
+          "max_depth": null,
+          "min_samples_leaf": 50
+        },
+        "val_pr_auc": 0.12505,
+        "val_roc_auc": 0.72244,
+        "fit_seconds": 39.8
+      },
+      {
+        "params": {
+          "max_depth": null,
+          "min_samples_leaf": 200
+        },
+        "val_pr_auc": 0.12515,
+        "val_roc_auc": 0.72267,
+        "fit_seconds": 41.8
+      }
+    ],
+    "hist_gradient_boosting": [
+      {
+        "params": {
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 15
+        },
+        "val_pr_auc": 0.1271,
+        "val_roc_auc": 0.72367,
+        "fit_seconds": 11.4
+      },
+      {
+        "params": {
+          "learning_rate": 0.05,
+          "max_leaf_nodes": 31
+        },
+        "val_pr_auc": 0.12695,
+        "val_roc_auc": 0.72335,
+        "fit_seconds": 9.6
+      },
+      {
+        "params": {
+          "learning_rate": 0.1,
+          "max_leaf_nodes": 15
+        },
+        "val_pr_auc": 0.12636,
+        "val_roc_auc": 0.72358,
+        "fit_seconds": 6.8
+      },
+      {
+        "params": {
+          "learning_rate": 0.1,
+          "max_leaf_nodes": 31
+        },
+        "val_pr_auc": 0.12611,
+        "val_roc_auc": 0.72255,
+        "fit_seconds": 6.5
+      }
+    ]
+  },
+  "selected_per_family": {
+    "logistic_regression": {
+      "params": {
+        "C": 0.01
+      },
+      "val_pr_auc": 0.12492,
+      "val_roc_auc": 0.71968,
+      "fit_seconds": 10.5,
+      "thresholds": {
+        "review_threshold": 0.0726,
+        "high_risk_threshold": 0.1463,
+        "policy": {
+          "review_threshold": "highest threshold with validation recall >= 50%",
+          "high_risk_threshold": "lowest threshold with validation precision >= 3x the fraud rate (>= 0.167)"
+        },
+        "validation_f1_optimum_for_reference": {
+          "threshold": 0.0865,
+          "f1": 0.1938,
+          "precision": 0.1321,
+          "recall": 0.3633
+        },
+        "validation_at_review_threshold": {
+          "precision": 0.1186,
+          "recall": 0.5,
+          "alert_rate": 0.2352
+        },
+        "validation_at_high_threshold": {
+          "precision": 0.1673,
+          "recall": 0.1397,
+          "alert_rate": 0.0466
+        }
+      },
+      "file": "candidates/logistic_regression.joblib"
+    },
+    "random_forest": {
+      "params": {
+        "max_depth": 12,
+        "min_samples_leaf": 200
+      },
+      "val_pr_auc": 0.12525,
+      "val_roc_auc": 0.72237,
+      "fit_seconds": 32.0,
+      "thresholds": {
+        "review_threshold": 0.0834,
+        "high_risk_threshold": 0.1612,
+        "policy": {
+          "review_threshold": "highest threshold with validation recall >= 50%",
+          "high_risk_threshold": "lowest threshold with validation precision >= 3x the fraud rate (>= 0.167)"
+        },
+        "validation_f1_optimum_for_reference": {
+          "threshold": 0.0899,
+          "f1": 0.2005,
+          "precision": 0.1298,
+          "recall": 0.4402
+        },
+        "validation_at_review_threshold": {
+          "precision": 0.1229,
+          "recall": 0.5,
+          "alert_rate": 0.227
+        },
+        "validation_at_high_threshold": {
+          "precision": 0.1673,
+          "recall": 0.1427,
+          "alert_rate": 0.0476
+        }
+      },
+      "file": "candidates/random_forest.joblib"
+    },
+    "hist_gradient_boosting": {
+      "params": {
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 15
+      },
+      "val_pr_auc": 0.1271,
+      "val_roc_auc": 0.72367,
+      "fit_seconds": 11.4,
+      "thresholds": {
+        "review_threshold": 0.0896,
+        "high_risk_threshold": 0.1483,
+        "policy": {
+          "review_threshold": "highest threshold with validation recall >= 50%",
+          "high_risk_threshold": "lowest threshold with validation precision >= 3x the fraud rate (>= 0.167)"
+        },
+        "validation_f1_optimum_for_reference": {
+          "threshold": 0.11,
+          "f1": 0.2008,
+          "precision": 0.1451,
+          "recall": 0.3257
+        },
+        "validation_at_review_threshold": {
+          "precision": 0.1225,
+          "recall": 0.5001,
+          "alert_rate": 0.2276
+        },
+        "validation_at_high_threshold": {
+          "precision": 0.1673,
+          "recall": 0.1529,
+          "alert_rate": 0.051
+        }
+      },
+      "file": "candidates/hist_gradient_boosting.joblib"
+    }
+  },
+  "baseline_dummy": {
+    "val_pr_auc": 0.0558,
+    "val_roc_auc": 0.5
+  },
+  "selected_model": "hist_gradient_boosting"
+}
